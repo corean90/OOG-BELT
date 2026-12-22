@@ -2573,14 +2573,14 @@
       const img = new Image();
       img.src = src;
       await img.decode();
-      const k = Math.min(3, 2600 / img.width, 3600 / img.height);
+      const k = Math.min(2, 1800 / img.width, 2400 / img.height);
       const w = Math.round(img.width * k), h = Math.round(img.height * k);
       const c = document.createElement('canvas');
       c.width = w; c.height = h;
       const x = c.getContext('2d', { willReadFrequently: true });
       x.drawImage(img, 0, 0, w, h);
       const data = x.getImageData(0, 0, w, h), p = data.data;
-      const g = new Uint8Array(w * h), sum = new Float64Array((w + 1) * (h + 1));
+      const g = new Uint8Array(w * h), sum = new Uint32Array((w + 1) * (h + 1));
       for (let j = 0; j < h; j++) {
         let row = 0;
         for (let i = 0; i < w; i++) {
@@ -2590,7 +2590,7 @@
           sum[(j + 1) * (w + 1) + i + 1] = sum[j * (w + 1) + i + 1] + row;
         }
       }
-      const bin = new Uint8Array(w * h), r = 20;
+      const bin = new Uint8Array(w * h), r = 14;
       for (let j = 0; j < h; j++) for (let i = 0; i < w; i++) {
         const a = Math.max(0, i - r), b = Math.min(w, i + r + 1), t = Math.max(0, j - r), u = Math.min(h, j + r + 1);
         const mean = (sum[u * (w + 1) + b] - sum[t * (w + 1) + b] - sum[u * (w + 1) + a] + sum[t * (w + 1) + a]) / ((b - a) * (u - t));
@@ -2602,7 +2602,7 @@
           let start = 0;
           for (let i = 0; i <= inner; i++) {
             if (i < inner && bin[at(o, i)]) continue;
-            if (i - start > 90) for (let q = start; q < i; q++) erase[at(o, q)] = 1;
+            if (i - start > 60) for (let q = start; q < i; q++) erase[at(o, q)] = 1;
             start = i + 1;
           }
         }
