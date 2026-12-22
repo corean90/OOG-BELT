@@ -2,7 +2,7 @@
 <html lang="ko" class="dark">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <title>OOG 벨트 체크 · 2026-12-22</title>
   <meta name="theme-color" content="#070b14" />
   <meta name="description" content="항공 OOG 수하물 벨트 체크 및 실시간 카운트다운 앱" />
@@ -911,7 +911,7 @@
           soundEnabled: true,
           vibrateEnabled: true,
           alarmMinutes: 60,  // default 60 min before departure
-          autoHideGrace: 0   // default 0 min (출발 직후) | null (OFF) | 30 | 60 | 120
+          autoHideGrace: 30  // default 0 min (출발 직후) | null (OFF) | 30 | 60 | 120
         }
       };
       try {
@@ -929,6 +929,7 @@
         }));
         return {
           scheduleDate: parsed.scheduleDate || defaults.scheduleDate,
+          opDate: parsed.opDate || parsed.scheduleDate || defaults.scheduleDate,
           flights: normalizedFlights,
           deletedIds: (parsed.deletedIds && typeof parsed.deletedIds === 'object') ? parsed.deletedIds : {},
           restoredAutoIds: Array.isArray(parsed.restoredAutoIds) ? parsed.restoredAutoIds : [],
@@ -938,7 +939,7 @@
             soundEnabled: parsed.settings && parsed.settings.soundEnabled !== undefined ? !!parsed.settings.soundEnabled : defaults.settings.soundEnabled,
             vibrateEnabled: parsed.settings && parsed.settings.vibrateEnabled !== undefined ? !!parsed.settings.vibrateEnabled : defaults.settings.vibrateEnabled,
             alarmMinutes: parsed.settings && Number(parsed.settings.alarmMinutes) >= 5 ? Number(parsed.settings.alarmMinutes) : defaults.settings.alarmMinutes,
-            autoHideGrace: parsed.settings && parsed.settings.autoHideGrace !== undefined ? parsed.settings.autoHideGrace : defaults.settings.autoHideGrace
+            autoHideGrace: parsed.settings && parsed.settings.autoHideGrace !== undefined ? (parsed.opDate || parsed.settings.autoHideGrace !== 0 ? parsed.settings.autoHideGrace : 30) : defaults.settings.autoHideGrace
           }
         };
       } catch (e) {
@@ -1075,16 +1076,45 @@
       return prevEff !== (nextEt || stNorm);
     }
 
+    // 업무일은 05:00에 시작
+    const DAY_START = 5 * 60;
+    const opMin = (m) => (m - DAY_START + 1440) % 1440;
+    function getOpDate() {
+      const d = new Date(Date.now() - DAY_START * 60000);
+      return `${d.getFullYear()}-${pad2(d.getMonth() + 1)}-${pad2(d.getDate())}`;
+    }
+    function rolloverIfNewDay() {
+      const today = getOpDate();
+      if (state.opDate === today) return false;
+      if (state.opDate) {
+        state.flights.forEach(f => Object.assign(f, {
+          status: 'idle', round: 0, stagedAt: null, history: [], et: '',
+          ltl: f.origLtl ?? f.ltl, prevLtl: null, ltlChangedAt: null, ltlHistory: [],
+          needsVerify: String(f.origLtl ?? f.ltl).includes('?')
+        }));
+        state.deletedIds = {};
+        state.restoredAutoIds = [];
+        state.alertedAlarmKeys = [];
+        alertedKeys.clear();
+        stopVoiceAlarm();
+      }
+      state.opDate = today;
+      if (!(state.scheduleDate > today)) state.scheduleDate = today;
+      saveState();
+      return true;
+    }
+
     function getEffectiveDepMins(flight) {
       const eff = (flight.et && hhmmToMinutes(flight.et) !== null) ? flight.et : flight.st;
       const depMins = hhmmToMinutes(eff);
-      return depMins === null ? 99999 : depMins;
+      return depMins === null ? 99999 : opMin(depMins);
     }
 
     function getMinsUntil(flight) {
       const depMins = getEffectiveDepMins(flight);
       if (depMins === 99999) return null;
-      return depMins - getCurrentMinutes();
+      const days = Math.max(0, Math.round((Date.parse(state.scheduleDate) - Date.parse(getOpDate())) / 86400000) || 0);
+      return days * 1440 + depMins - opMin(getCurrentMinutes());
     }
 
     function getAlarmThreshold() {
@@ -2032,7 +2062,7 @@
         restoreBtn.classList.add('hidden');
       }
 
-      const newRem = draftM - getCurrentMinutes();
+      const newRem = opMin(draftM) - opMin(getCurrentMinutes());
       hint.textContent = `적용 시 남은 시간: ${formatRemaining(newRem)} · 정렬·알람 즉시 갱신`;
     }
 
@@ -2386,8 +2416,24 @@
     });
 
     // Robust text schedule parser (supports NO FLT ST [ET] CITY [LTL], CSV/tab/spaces)
+    // FLT SKD 출력물(SPOT/TP/A/C NO 열, 좌우 2단) → "순번 편명 시각 도시 벨트" 형식으로 변환
+    function normalizeSkd(text) {
+      return text.toUpperCase().split(/\r?\n/).map(line => {
+        const l = line.replace(/\bC[1L](?=\d{3}\b)/g, 'CI');
+        const starts = [...l.matchAll(/\b(?!HL)[A-Z]{2,3}\d{3,4}F?\b/g)];
+        const rows = starts.map((m, i) => {
+          const seg = l.slice(m.index + m[0].length, starts[i + 1] ? starts[i + 1].index : l.length);
+          const t = seg.match(/\b((?:[01]\d|2[0-3]):?[0-5]\d)\s+(?:((?:[01]\d|2[0-3]):?[0-5]\d)\s+)?([A-Z][A-Z01]{2})\b(?:\s+(ST[\d?]{1,2}))?/);
+          if (!t) return null;
+          const seq = l.slice(0, m.index).match(/(\d{1,3})\D{0,4}$/);
+          return [seq ? seq[1] : '', m[0], t[1], t[2], t[3].replace(/1/g, 'I').replace(/0/g, 'O'), t[4]].filter(Boolean).join(' ');
+        }).filter(Boolean);
+        return rows.length ? rows.join('\n') : line;
+      }).join('\n');
+    }
+
     function parseScheduleText(text) {
-      const lines = text.split(/\r?\n/).map(l => l.trim()).filter(Boolean);
+      const lines = normalizeSkd(text).split('\n').map(l => l.trim()).filter(Boolean);
       const result = [];
       let autoNo = 1;
       for (const line of lines) {
@@ -2455,11 +2501,13 @@
     document.getElementById('appendParsedBtn').addEventListener('click', () => {
       const parsed = parseScheduleText(document.getElementById('pasteTextarea').value);
       if (parsed.length === 0) { showToast('인식된 항공편이 없습니다.'); return; }
+      const seen = new Set(state.flights.map(f => f.flt + f.st));
+      const fresh = parsed.filter(f => !seen.has(f.flt + f.st) && seen.add(f.flt + f.st));
       const startNo = state.flights.length + 1;
-      parsed.forEach((f, i) => f.no = startNo + i);
-      state.flights.push(...parsed);
+      fresh.forEach((f, i) => f.no = startNo + i);
+      state.flights.push(...fresh);
       saveState();
-      showToast(`${parsed.length}편이 추가되었습니다.`);
+      showToast(`${fresh.length}편 추가 (중복 ${parsed.length - fresh.length}편 제외)`);
       closeAddModal();
       renderFlights();
     });
@@ -2509,6 +2557,64 @@
       });
     }
 
+    // 확대 + 그림자/색 보정(지역 이진화) + 표 선 제거
+    async function preprocessForOcr(src) {
+      const img = new Image();
+      img.src = src;
+      await img.decode();
+      const k = Math.min(3, 2600 / img.width, 3600 / img.height);
+      const w = Math.round(img.width * k), h = Math.round(img.height * k);
+      const c = document.createElement('canvas');
+      c.width = w; c.height = h;
+      const x = c.getContext('2d', { willReadFrequently: true });
+      x.drawImage(img, 0, 0, w, h);
+      const data = x.getImageData(0, 0, w, h), p = data.data;
+      const g = new Uint8Array(w * h), sum = new Float64Array((w + 1) * (h + 1));
+      for (let j = 0; j < h; j++) {
+        let row = 0;
+        for (let i = 0; i < w; i++) {
+          const n = j * w + i;
+          g[n] = 0.299 * p[n * 4] + 0.587 * p[n * 4 + 1] + 0.114 * p[n * 4 + 2];
+          row += g[n];
+          sum[(j + 1) * (w + 1) + i + 1] = sum[j * (w + 1) + i + 1] + row;
+        }
+      }
+      const bin = new Uint8Array(w * h), r = 20;
+      for (let j = 0; j < h; j++) for (let i = 0; i < w; i++) {
+        const a = Math.max(0, i - r), b = Math.min(w, i + r + 1), t = Math.max(0, j - r), u = Math.min(h, j + r + 1);
+        const mean = (sum[u * (w + 1) + b] - sum[t * (w + 1) + b] - sum[u * (w + 1) + a] + sum[t * (w + 1) + a]) / ((b - a) * (u - t));
+        bin[j * w + i] = g[j * w + i] < mean * 0.85 ? 1 : 0;
+      }
+      const erase = new Uint8Array(w * h);
+      const scan = (outer, inner, at) => {
+        for (let o = 0; o < outer; o++) {
+          let start = 0;
+          for (let i = 0; i <= inner; i++) {
+            if (i < inner && bin[at(o, i)]) continue;
+            if (i - start > 90) for (let q = start; q < i; q++) erase[at(o, q)] = 1;
+            start = i + 1;
+          }
+        }
+      };
+      scan(h, w, (j, i) => j * w + i);
+      scan(w, h, (i, j) => j * w + i);
+      for (let n = 0; n < w * h; n++) {
+        p[n * 4] = p[n * 4 + 1] = p[n * 4 + 2] = bin[n] && !erase[n] ? 0 : 255;
+      }
+      x.putImageData(data, 0, 0);
+      return c;
+    }
+
+    // 자주 틀리는 글자 보정 (시간, 벨트 번호)
+    function fixOcrText(text) {
+      const digits = (t) => t.replace(/[OQD]/g, '0').replace(/[Il|]/g, '1').replace(/S/g, '5').replace(/B/g, '8').replace(/Z/g, '2');
+      return text.split('\n').map(line => line.replace(/[|\[\]_]/g, ' ').trim().split(/\s+/).map(t => {
+        if (/^[0-9OQDIlSBZ]{2}:?[0-9OQDIlSBZ]{2}$/.test(t) && /\d/.test(t)) return digits(t);
+        const m = t.match(/^[S5]T([0-9OQDIlSBZ?]{1,2})$/);
+        return m ? 'ST' + digits(m[1]) : t;
+      }).join(' ')).filter(Boolean).join('\n');
+    }
+
     document.getElementById('runOcrBtn').addEventListener('click', async () => {
       if (!ocrImageDataUrl) return;
       const wrap = document.getElementById('ocrStatusWrap');
@@ -2520,7 +2626,9 @@
 
       try {
         const Tesseract = await loadTesseractScript();
-        const res = await Tesseract.recognize(ocrImageDataUrl, 'eng', {
+        statusText.textContent = '사진 보정 중...';
+        const canvas = await preprocessForOcr(ocrImageDataUrl);
+        const worker = await Tesseract.createWorker('eng', 1, {
           logger: (m) => {
             if (m.status === 'recognizing text') {
               const pct = Math.round((m.progress || 0) * 100);
@@ -2529,9 +2637,12 @@
             }
           }
         });
-        const text = (res && res.data && res.data.text) ? res.data.text : '';
+        await worker.setParameters({ tessedit_pageseg_mode: '6', preserve_interword_spaces: '1' });
+        const res = await worker.recognize(canvas);
+        await worker.terminate();
+        const text = fixOcrText((res && res.data && res.data.text) || '');
         bar.style.width = '100%';
-        statusText.textContent = '인식 완료! 텍스트 탭에서 결과를 확인·수정하세요.';
+        statusText.textContent = `${parseScheduleText(text).length}편 인식 (원본 편수와 비교). 원본과 대조해 주세요.`;
         document.getElementById('pasteTextarea').value = text.trim();
         switchAddTab('paste');
         document.getElementById('parsePreviewBtn').click();
@@ -2833,7 +2944,7 @@
         });
         showToast('체크·이력이 초기화되었습니다.');
       } else if (pendingResetMode === 'all') {
-        state.scheduleDate = '2026-12-22';
+        state.scheduleDate = getOpDate();
         state.flights = getDefaultFlights();
         state.deletedIds = {};
         state.restoredAutoIds = [];
@@ -2854,6 +2965,7 @@
 
     function syncRealTimeNow(forceRender = false) {
       updateClockUI();
+      if (rolloverIfNewDay()) forceRender = true;
       const curMin = getCurrentMinutes();
       if (forceRender || lastSyncedMinute !== curMin) {
         lastSyncedMinute = curMin;
@@ -2876,6 +2988,7 @@
     window.addEventListener('pageshow', () => syncRealTimeNow(true));
 
     applyTheme();
+    rolloverIfNewDay();
     lastSyncedMinute = getCurrentMinutes();
     renderFlights();
     startLiveClock();
