@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-  <title>OOG 벨트 체크 · 2026-12-22</title>
+  <title>OOG 벨트 체크</title>
   <meta name="theme-color" content="#070b14" />
   <meta name="description" content="항공 OOG 수하물 벨트 체크 및 실시간 카운트다운 앱" />
   <link rel="manifest" href="./manifest.json" />
@@ -470,7 +470,7 @@
       <div id="tab-paste" class="mt-4 space-y-3">
         <div class="flex items-center gap-2">
           <label class="text-xs font-bold text-slate-400 shrink-0">스케줄 날짜</label>
-          <input id="importDateInput" type="date" value="2026-12-22" class="flex-1 h-10 px-3 rounded-xl border text-xs font-bold" style="background: var(--surface-elevated); border-color: var(--border); color: var(--text);" />
+          <input id="importDateInput" type="date" value="2026-12-23" class="flex-1 h-10 px-3 rounded-xl border text-xs font-bold" style="background: var(--surface-elevated); border-color: var(--border); color: var(--text);" />
         </div>
         <p class="text-[11px] text-slate-400 leading-relaxed">
           공백·탭·쉼표(CSV)로 구분된 행을 붙여넣으세요.<br />
@@ -837,82 +837,67 @@
     const STORAGE_KEY = 'oog_bhs_schedule_v1';
 
     // Exact 56 flights transcribed from image_15e651.jpg (2026-12-22)
+    const SKD_1223 = `2 LJ421 0655 FUK ST48
+3 LJ841 0720 TAO ST47
+4 LJ211 0730 NRT ST49
+5 LJ289 0730 NGO ST46
+6 LJ185 0750 RMQ ST44
+7 LJ235 0805 NRT ST39
+8 LJ313 0805 KIX ST45
+9 LJ479 0815 SHI ST38
+10 LJ203 0830 CTS ST48
+11 LJ447 0830 FUK ST37
+12 LJ391 0920 OKA ST49
+13 DL158 0935 DTW ST70
+14 LJ171 0935 TPE ST47
+15 LJ5215 0945 NRT ST46
+16 LJ395 1010 OKA ST44
+17 LJ467 1020 FUK ST45
+18 GA879 1035 CGK ST71
+19 AM091 1140 MEX ST72
+20 CI165 1200 KHH ST69
+21 LJ329 1200 KIX ST49
+22 LJ455 1200 FUK ST47
+23 CI161 1230 TPE ST70
+24 LJ281 1250 UKB ST48
+25 MF872 1320 XMN ST71
+26 LJ299 1410 TAK ST45
+27 LJ207 1420 CTS ST46
+29 LJ355 1450 KIX ST47
+30 LJ367 1505 KIX ST49
+31 LJ263 1515 NRT ST48
+32 LJ843 1525 YNT ST39
+33 LJ187 1535 RMQ ST44
+34 LJ293 1545 NGO ST38
+35 LJ385 1605 KKJ ST37
+36 LJ027 1645 CNX ST45
+37 LJ135 1705 PQC ST46
+38 LJ271 1705 NRT ST49
+39 LJ291 1710 NGO ST48
+40 LJ461 1725 FUK ST47
+41 LJ081 1730 DAD ST39
+42 DL188 1740 ATL ST72
+43 LJ437 1755 FUK ST44
+44 DL196 1845 SEA ST70
+45 DL026 1925 ATL ST71
+46 LJ127 1955 CXR ST47
+47 LJ901 1955 GUM ST48
+48 CI163 2015 TPE ST73
+49 DL170 2035 MSP ST72
+50 MF878 2035 FOC ST69
+51 LJ383 2040 KIX ST49
+52 LJ045 2135 CRK ST48
+53 LJ907 2150 GUM ST46
+54 KL856 2305 AMS ST71
+55 LJ903 2315 GUM ST47
+56 SK988 2345 CPH ST72`;
     function getDefaultFlights() {
-      const raw = [
-        [1, 'DL9972', '0630', '', 'QPG', '', false, false, false],
-        [2, 'QLJ421', '0655', '', 'FUK', 'ST48', false, false, true],
-        [3, 'LJ841', '0720', '', 'TAO', 'ST47', false, false, false],
-        [4, 'LJ211', '0730', '', 'NRT', 'ST49', false, false, false],
-        [5, 'LJ289', '0730', '', 'NGO', 'ST46', false, false, false],
-        [6, 'LJ185', '0750', '', 'RMQ', 'ST44', false, false, false],
-        [7, 'LJ235', '0805', '', 'NRT', 'ST39', false, false, false],
-        [8, 'LJ313', '0805', '', 'KIX', 'ST45', false, false, false],
-        [9, 'LJ479', '0815', '', 'SHI', 'ST38', false, false, false],
-        [10, 'LJ203', '0830', '', 'CTS', 'ST48', false, false, false],
-        [11, 'LJ447', '0830', '', 'FUK', 'ST37', false, false, false],
-        [12, 'LJ391', '0920', '', 'OKA', 'ST49', false, false, false],
-        [13, 'DL158', '0935', '', 'DTW', 'ST70', false, true, false],
-        [14, 'LJ171', '0935', '', 'TPE', 'ST47', false, false, false],
-        [15, 'LJ483', '0945', '', 'ISG', 'ST46', false, false, false],
-        [16, 'LJ395', '1010', '', 'OKA', 'ST44', false, false, false],
-        [17, 'LJ467', '1020', '', 'FUK', 'ST45', false, false, false],
-        [18, 'GA879', '1035', '', 'CGK', 'ST71', false, false, false],
-        [19, 'AM091', '1140', '', 'MEX', 'ST72', false, false, false],
-        [20, 'LJ329', '1200', '', 'KIX', 'ST49', false, false, false],
-        [21, 'QLJ455', '1200', '', 'FUK', 'ST48', false, false, true],
-        [22, 'CI161', '1230', '', 'TPE', 'ST70', false, false, false],
-        [23, 'LJ281', '1250', '', 'UKB', 'ST47', false, false, false],
-        [24, 'AF267', '1320', '', 'CDG', 'ST71', false, false, false],
-        [25, 'MF872', '1320', '', 'XMN', 'ST69', false, false, false],
-        [26, 'VS209', '1330', '', 'LHR', 'ST73', false, false, false],
-        [27, 'LJ299', '1410', '', 'TAK', 'ST46', false, false, false],
-        [28, 'LJ207', '1420', '', 'CTS', 'ST48', false, false, false],
-        [29, 'LJ355', '1450', '', 'KIX', 'ST45', false, false, false],
-        [30, 'LJ367', '1505', '', 'KIX', 'ST49', false, false, false],
-        [31, 'LJ263', '1515', '', 'NRT', 'ST47', false, false, false],
-        [32, 'LJ843', '1525', '', 'YNT', 'ST39', false, false, false],
-        [33, 'LJ187', '1535', '', 'RMQ', 'ST44', false, false, false],
-        [34, 'LJ293', '1545', '', 'NGO', 'ST38', false, false, false],
-        [35, 'LJ385', '1605', '', 'KKJ', 'ST37', false, false, false],
-        [36, 'LJ135', '1705', '', 'PQC', 'ST46', false, false, false],
-        [37, 'LJ271', '1705', '', 'NRT', 'ST49', false, false, false],
-        [38, 'LJ291', '1710', '', 'NGO', 'ST48', false, false, false],
-        [39, 'QLJ461', '1725', '', 'FUK', 'ST47', false, false, true],
-        [40, 'LJ081', '1730', '', 'DAD', 'ST45', false, false, false],
-        [41, 'DL188', '1740', '', 'ATL', 'ST72', false, true, false],
-        [42, 'LJ027', '1750', '', 'CNX', 'ST44', false, false, false],
-        [43, 'LJ437', '1755', '', 'FUK', 'ST39', false, false, false],
-        [44, 'DL172', '1840', '', 'SLC', 'ST70', false, true, false],
-        [45, 'DL196', '1845', '', 'SEA', 'ST69', false, true, false],
-        [46, 'DL026', '1925', '', 'ATL', 'ST71', false, true, false],
-        [47, 'LJ127', '1955', '', 'CXR', 'ST49', false, false, false],
-        [48, 'LJ901', '1955', '', 'GUM', 'ST46', false, false, false],
-        [49, 'CI163', '2015', '', 'TPE', 'ST73', false, false, false],
-        [50, 'DL170', '2035', '', 'MSP', 'ST72', false, true, false],
-        [51, 'MF878', '2035', '', 'FOC', 'ST70', false, false, false],
-        [52, 'LJ383', '2040', '', 'KIX', 'ST4?', true, false, false],
-        [53, 'LJ045', '2135', '', 'CRK', 'ST4?', true, false, false],
-        [54, 'LJ907', '2150', '', 'GUM', 'ST4?', true, false, false],
-        [55, 'LJ903', '2315', '', 'GUM', 'ST4?', true, false, false],
-        [56, 'SK988', '2345', '', 'CPH', 'ST?', true, false, false],
-      ];
-      return raw.map(([no, flt, st, et, city, ltl, needsVerify, diamond, shaded]) => ({
-        id: 'f_' + no + '_' + flt,
-        no, flt, st, et, city, ltl, needsVerify, diamond, shaded,
-        status: 'idle', // idle | staged | dispatched
-        round: 0,
-        stagedAt: null,
-        prevLtl: null,
-        origLtl: ltl,
-        ltlChangedAt: null,
-        ltlHistory: [], // [{ from, to, at }]
-        history: [] // [{ round, stagedAt, dispatchedAt, ltl }]
-      }));
+      return parseScheduleText(SKD_1223);
     }
 
     function loadState() {
       const defaults = {
-        scheduleDate: '2026-12-22',
+        scheduleDate: '2026-12-23',
         flights: getDefaultFlights(),
         deletedIds: {},      // { [flightId]: "HH:MM" }
         restoredAutoIds: [], // flight IDs manually un-hidden from auto-hide
@@ -2443,60 +2428,6 @@
       }).join('\n');
     }
 
-    const SKD_1223 = `2 LJ421 0655 FUK ST48
-3 LJ841 0720 TAO ST47
-4 LJ211 0730 NRT ST49
-5 LJ289 0730 NGO ST46
-6 LJ185 0750 RMQ ST44
-7 LJ235 0805 NRT ST39
-8 LJ313 0805 KIX ST45
-9 LJ479 0815 SHI ST38
-10 LJ203 0830 CTS ST48
-11 LJ447 0830 FUK ST37
-12 LJ391 0920 OKA ST49
-13 DL158 0935 DTW ST70
-14 LJ171 0935 TPE ST47
-15 LJ5215 0945 NRT ST46
-16 LJ395 1010 OKA ST44
-17 LJ467 1020 FUK ST45
-18 GA879 1035 CGK ST71
-19 AM091 1140 MEX ST72
-20 CI165 1200 KHH ST69
-21 LJ329 1200 KIX ST49
-22 LJ455 1200 FUK ST47
-23 CI161 1230 TPE ST70
-24 LJ281 1250 UKB ST48
-25 MF872 1320 XMN ST71
-26 LJ299 1410 TAK ST45
-27 LJ207 1420 CTS ST46
-29 LJ355 1450 KIX ST47
-30 LJ367 1505 KIX ST49
-31 LJ263 1515 NRT ST48
-32 LJ843 1525 YNT ST39
-33 LJ187 1535 RMQ ST44
-34 LJ293 1545 NGO ST38
-35 LJ385 1605 KKJ ST37
-36 LJ027 1645 CNX ST45
-37 LJ135 1705 PQC ST46
-38 LJ271 1705 NRT ST49
-39 LJ291 1710 NGO ST48
-40 LJ461 1725 FUK ST47
-41 LJ081 1730 DAD ST39
-42 DL188 1740 ATL ST72
-43 LJ437 1755 FUK ST44
-44 DL196 1845 SEA ST70
-45 DL026 1925 ATL ST71
-46 LJ127 1955 CXR ST47
-47 LJ901 1955 GUM ST48
-48 CI163 2015 TPE ST73
-49 DL170 2035 MSP ST72
-50 MF878 2035 FOC ST69
-51 LJ383 2040 KIX ST49
-52 LJ045 2135 CRK ST48
-53 LJ907 2150 GUM ST46
-54 KL856 2305 AMS ST71
-55 LJ903 2315 GUM ST47
-56 SK988 2345 CPH ST72`;
     function parseScheduleText(text) {
       const lines = normalizeSkd(text).split('\n').map(l => l.trim()).filter(Boolean);
       const result = [];
@@ -2995,7 +2926,7 @@
     });
     document.getElementById('resetAllDefaultBtn').addEventListener('click', () => {
       pendingResetMode = 'all';
-      document.getElementById('resetConfirmText').textContent = '2026-12-23 스케줄(54편)로 복원할까요?';
+      document.getElementById('resetConfirmText').textContent = '기본 스케줄(54편)로 복원할까요?';
       document.getElementById('resetConfirmBar').classList.remove('hidden');
     });
     document.getElementById('resetCancelBtn').addEventListener('click', () => {
@@ -3009,11 +2940,11 @@
         });
         showToast('체크·이력이 초기화되었습니다.');
       } else if (pendingResetMode === 'all') {
-        state.scheduleDate = '2026-12-23';
-        state.flights = parseScheduleText(SKD_1223);
+        state.scheduleDate = getOpDate();
+        state.flights = getDefaultFlights();
         state.deletedIds = {};
         state.restoredAutoIds = [];
-        showToast('12월 23일 스케줄(54편)로 복원되었습니다.');
+        showToast('기본 스케줄(54편)로 복원되었습니다.');
       }
       alertedKeys.clear();
       state.alertedAlarmKeys = [];
@@ -3053,17 +2984,17 @@
     window.addEventListener('pageshow', () => syncRealTimeNow(true));
 
     applyTheme();
-    // 2026-12-23 스케줄을 한 번만 자동 등록
+    // 기본 스케줄을 기기마다 한 번만 자동 등록
     try {
-      if (!localStorage.getItem('oog-skd-20261223b') && getOpDate() <= '2026-12-23') {
+      if (!localStorage.getItem('oog-base-v3')) {
         // 같은 편(편명+시각)은 입고·발송 기록을 그대로 유지
         state.flights = parseScheduleText(SKD_1223).map(n => {
           const old = state.flights.find(f => f.flt === n.flt && f.st === n.st);
           return old ? Object.assign(old, { no: n.no }) : n;
         });
-        state.scheduleDate = '2026-12-23';
+        state.scheduleDate = getOpDate() > '2026-12-23' ? getOpDate() : '2026-12-23';
         saveState();
-        localStorage.setItem('oog-skd-20261223b', '1');
+        localStorage.setItem('oog-base-v3', '1');
       }
     } catch (e) { showToast('스케줄 자동 등록 실패: ' + e.message); }
     rolloverIfNewDay();
