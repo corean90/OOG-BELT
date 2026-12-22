@@ -2443,6 +2443,60 @@
       }).join('\n');
     }
 
+    const SKD_1223 = `2 LJ421 0655 FUK ST48
+3 LJ841 0720 TAO ST47
+4 LJ211 0730 NRT ST49
+5 LJ289 0730 NGO ST46
+6 LJ185 0750 RMQ ST44
+7 LJ235 0805 NRT ST39
+8 LJ313 0805 KIX ST45
+9 LJ479 0815 SHI ST38
+10 LJ203 0830 CTS ST48
+11 LJ447 0830 FUK ST37
+12 LJ391 0920 OKA ST49
+13 DL158 0935 DTW ST70
+14 LJ171 0935 TPE ST47
+15 LJ5215 0945 NRT ST46
+16 LJ395 1010 OKA ST44
+17 LJ467 1020 FUK ST45
+18 GA879 1035 CGK ST71
+19 AM091 1140 MEX ST72
+20 CI165 1200 KHH ST69
+21 LJ329 1200 KIX ST49
+22 LJ455 1200 FUK ST47
+23 CI161 1230 TPE ST70
+24 LJ281 1250 UKB ST48
+25 MF872 1320 XMN ST71
+26 LJ299 1410 TAK ST45
+27 LJ207 1420 CTS ST46
+29 LJ355 1450 KIX ST47
+30 LJ367 1505 KIX ST49
+31 LJ263 1515 NRT ST48
+32 LJ843 1525 YNT ST39
+33 LJ187 1535 RMQ ST44
+34 LJ293 1545 NGO ST38
+35 LJ385 1605 KKJ ST37
+36 LJ027 1645 CNX ST45
+37 LJ135 1705 PQC ST46
+38 LJ271 1705 NRT ST49
+39 LJ291 1710 NGO ST48
+40 LJ461 1725 FUK ST47
+41 LJ081 1730 DAD ST39
+42 DL188 1740 ATL ST72
+43 LJ437 1755 FUK ST44
+44 DL196 1845 SEA ST70
+45 DL026 1925 ATL ST71
+46 LJ127 1955 CXR ST47
+47 LJ901 1955 GUM ST48
+48 CI163 2015 TPE ST73
+49 DL170 2035 MSP ST72
+50 MF878 2035 FOC ST69
+51 LJ383 2040 KIX ST49
+52 LJ045 2135 CRK ST48
+53 LJ907 2150 GUM ST46
+54 KL856 2305 AMS ST71
+55 LJ903 2315 GUM ST47
+56 SK988 2345 CPH ST72`;
     function parseScheduleText(text) {
       const lines = normalizeSkd(text).split('\n').map(l => l.trim()).filter(Boolean);
       const result = [];
@@ -2941,7 +2995,7 @@
     });
     document.getElementById('resetAllDefaultBtn').addEventListener('click', () => {
       pendingResetMode = 'all';
-      document.getElementById('resetConfirmText').textContent = '2026-12-22 기본 스케줄로 복원할까요?';
+      document.getElementById('resetConfirmText').textContent = '2026-12-23 스케줄(54편)로 복원할까요?';
       document.getElementById('resetConfirmBar').classList.remove('hidden');
     });
     document.getElementById('resetCancelBtn').addEventListener('click', () => {
@@ -2955,11 +3009,11 @@
         });
         showToast('체크·이력이 초기화되었습니다.');
       } else if (pendingResetMode === 'all') {
-        state.scheduleDate = getOpDate();
-        state.flights = getDefaultFlights();
+        state.scheduleDate = '2026-12-23';
+        state.flights = parseScheduleText(SKD_1223);
         state.deletedIds = {};
         state.restoredAutoIds = [];
-        showToast('기본 스케줄(56편)로 복원되었습니다.');
+        showToast('12월 23일 스케줄(54편)로 복원되었습니다.');
       }
       alertedKeys.clear();
       state.alertedAlarmKeys = [];
@@ -3000,71 +3054,16 @@
 
     applyTheme();
     // 2026-12-23 스케줄을 한 번만 자동 등록
-    const SKD_1223 = `1 LJ498F 0600 GMP
-2 LJ421 0655 FUK ST48
-3 LJ841 0720 TAO ST47
-4 LJ211 0730 NRT ST49
-5 LJ289 0730 NGO ST46
-6 LJ185 0750 RMQ ST44
-7 LJ235 0805 NRT ST39
-8 LJ313 0805 KIX ST45
-9 LJ479 0815 SHI ST38
-10 LJ203 0830 CTS ST48
-11 LJ447 0830 FUK ST37
-12 LJ391 0920 OKA ST49
-13 DL158 0935 DTW ST70
-14 LJ171 0935 TPE ST47
-15 LJ5215 0945 NRT ST46
-16 LJ395 1010 OKA ST44
-17 LJ467 1020 FUK ST45
-18 GA879 1035 CGK ST71
-19 AM091 1140 MEX ST72
-20 CI165 1200 KHH ST69
-21 LJ329 1200 KIX ST49
-22 LJ455 1200 FUK ST47
-23 CI161 1230 TPE ST70
-24 LJ281 1250 UKB ST48
-25 MF872 1320 XMN ST71
-26 LJ299 1410 TAK ST45
-27 LJ207 1420 CTS ST46
-28 LJ492F 1445 CJU
-29 LJ355 1450 KIX ST47
-30 LJ367 1505 KIX ST49
-31 LJ263 1515 NRT ST48
-32 LJ843 1525 YNT ST39
-33 LJ187 1535 RMQ ST44
-34 LJ293 1545 NGO ST38
-35 LJ385 1605 KKJ ST37
-36 LJ027 1645 CNX ST45
-37 LJ135 1705 PQC ST46
-38 LJ271 1705 NRT ST49
-39 LJ291 1710 NGO ST48
-40 LJ461 1725 FUK ST47
-41 LJ081 1730 DAD ST39
-42 DL188 1740 ATL ST72
-43 LJ437 1755 FUK ST44
-44 DL196 1845 SEA ST70
-45 DL026 1925 ATL ST71
-46 LJ127 1955 CXR ST47
-47 LJ901 1955 GUM ST48
-48 CI163 2015 TPE ST73
-49 DL170 2035 MSP ST72
-50 MF878 2035 FOC ST69
-51 LJ383 2040 KIX ST49
-52 LJ045 2135 CRK ST48
-53 LJ907 2150 GUM ST46
-54 KL856 2305 AMS ST71
-55 LJ903 2315 GUM ST47`;
     try {
-      if (!localStorage.getItem('oog-skd-20261223') && getOpDate() <= '2026-12-23') {
-        state.flights = parseScheduleText(SKD_1223);
+      if (!localStorage.getItem('oog-skd-20261223b') && getOpDate() <= '2026-12-23') {
+        // 같은 편(편명+시각)은 입고·발송 기록을 그대로 유지
+        state.flights = parseScheduleText(SKD_1223).map(n => {
+          const old = state.flights.find(f => f.flt === n.flt && f.st === n.st);
+          return old ? Object.assign(old, { no: n.no }) : n;
+        });
         state.scheduleDate = '2026-12-23';
-        state.opDate = state.opDate || getOpDate();
-        state.deletedIds = {};
-        state.restoredAutoIds = [];
-        state.alertedAlarmKeys = [];
         saveState();
-        localStorage.setItem('oog-skd-20261223', '1');
+        localStorage.setItem('oog-skd-20261223b', '1');
       }
     } catch (e) { showToast('스케줄 자동 등록 실패: ' + e.message); }
     rolloverIfNewDay();
