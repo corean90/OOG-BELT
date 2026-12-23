@@ -654,6 +654,7 @@
         <div class="grid grid-cols-2 gap-2">
           <button id="resetChecksOnlyBtn" type="button" class="h-11 rounded-xl bg-rose-500/20 hover:bg-rose-500/30 text-rose-300 text-xs font-extrabold">체크·이력만 초기화</button>
           <button id="resetAllDefaultBtn" type="button" class="h-11 rounded-xl border border-rose-500/40 text-rose-300 text-xs font-extrabold">기본 스케줄 복원</button>
+          <button id="resetEmptyBtn" type="button" class="col-span-2 h-11 rounded-xl bg-rose-600 text-white text-xs font-extrabold">전체 비우기</button>
         </div>
         <div id="resetConfirmBar" class="hidden pt-2 border-t border-rose-500/25 flex items-center justify-between gap-2">
           <span id="resetConfirmText" class="text-xs font-bold text-rose-300">정말 초기화할까요?</span>
@@ -2917,6 +2918,11 @@
       document.getElementById('resetConfirmText').textContent = '모든 체크·발송 이력을 초기화할까요?';
       document.getElementById('resetConfirmBar').classList.remove('hidden');
     });
+    document.getElementById('resetEmptyBtn').addEventListener('click', () => {
+      pendingResetMode = 'empty';
+      document.getElementById('resetConfirmText').textContent = '항공편을 모두 지울까요?';
+      document.getElementById('resetConfirmBar').classList.remove('hidden');
+    });
     document.getElementById('resetAllDefaultBtn').addEventListener('click', () => {
       pendingResetMode = 'all';
       document.getElementById('resetConfirmText').textContent = '기본 스케줄(54편)로 복원할까요?';
@@ -2932,6 +2938,12 @@
           f.status = 'idle'; f.round = 0; f.stagedAt = null; f.history = [];
         });
         showToast('체크·이력이 초기화되었습니다.');
+      } else if (pendingResetMode === 'empty') {
+        state.flights = [];
+        state.deletedIds = {};
+        state.restoredAutoIds = [];
+        stopVoiceAlarm();
+        showToast('모든 항공편을 비웠습니다.');
       } else if (pendingResetMode === 'all') {
         state.scheduleDate = getOpDate();
         state.flights = getDefaultFlights();
