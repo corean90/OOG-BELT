@@ -1671,13 +1671,19 @@
         `;
       };
 
+      const byDepTime = (a, b) => {
+        const diff = getEffectiveDepMins(a) - getEffectiveDepMins(b);
+        if (diff !== 0) return diff;
+        const na = Number(a.no), nb = Number(b.no);
+        if (!isNaN(na) && !isNaN(nb) && na !== nb) return na - nb;
+        return String(a.flt || '').localeCompare(String(b.flt || ''));
+      };
       const stagedList = filtered
         .filter(f => f.status === 'staged')
-        .sort((a, b) => {
-          const diff = getEffectiveDepMins(a) - getEffectiveDepMins(b);
-          return diff !== 0 ? diff : (a.no - b.no);
-        });
-      const otherList = filtered.filter(f => f.status !== 'staged');
+        .sort(byDepTime);
+      const otherList = filtered
+        .filter(f => f.status !== 'staged')
+        .sort(byDepTime);
 
       const renderCompactStagedRow = (f) => {
         const mins = getMinsUntil(f);
@@ -1778,7 +1784,7 @@
             </div>
             <span class="text-[10px] font-bold text-slate-400">행 터치 시 상세·취소·삭제</span>
           </div>`;
-        const otherLabel = activeFilter === 'all' ? '대기 및 완료 (스케줄순)' : '기타 일치 항공편';
+        const otherLabel = activeFilter === 'all' ? '대기 및 완료 (출발순)' : '기타 일치 항공편';
         const otherHeader = `
           <div class="flex items-center justify-between px-1.5 pt-2.5 pb-0.5 border-t mt-1" style="border-color: var(--border);">
             <div class="flex items-center gap-1.5">
