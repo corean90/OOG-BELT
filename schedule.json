@@ -1,0 +1,556 @@
+{
+ "updatedAt": "2026-12-25T23:04:48.112Z",
+ "scheduleDate": "2026-12-26",
+ "flights": [
+  {
+   "no": 2,
+   "flt": "LJ421",
+   "st": "0655",
+   "et": "",
+   "city": "FUK",
+   "ltl": "ST48",
+   "diamond": false,
+   "shaded": false
+  },
+  {
+   "no": 3,
+   "flt": "LJ841",
+   "st": "0720",
+   "et": "",
+   "city": "TAO",
+   "ltl": "ST47",
+   "diamond": false,
+   "shaded": false
+  },
+  {
+   "no": 4,
+   "flt": "LJ211",
+   "st": "0730",
+   "et": "",
+   "city": "NRT",
+   "ltl": "ST49",
+   "diamond": false,
+   "shaded": false
+  },
+  {
+   "no": 5,
+   "flt": "LJ289",
+   "st": "0730",
+   "et": "",
+   "city": "NGO",
+   "ltl": "ST46",
+   "diamond": false,
+   "shaded": false
+  },
+  {
+   "no": 6,
+   "flt": "LJ185",
+   "st": "0750",
+   "et": "",
+   "city": "RMQ",
+   "ltl": "ST44",
+   "diamond": false,
+   "shaded": false
+  },
+  {
+   "no": 7,
+   "flt": "LJ235",
+   "st": "0805",
+   "et": "",
+   "city": "NRT",
+   "ltl": "ST39",
+   "diamond": false,
+   "shaded": false
+  },
+  {
+   "no": 8,
+   "flt": "LJ313",
+   "st": "0805",
+   "et": "",
+   "city": "KIX",
+   "ltl": "ST45",
+   "diamond": false,
+   "shaded": false
+  },
+  {
+   "no": 9,
+   "flt": "LJ479",
+   "st": "0815",
+   "et": "",
+   "city": "SHI",
+   "ltl": "ST38",
+   "diamond": false,
+   "shaded": false
+  },
+  {
+   "no": 10,
+   "flt": "LJ203",
+   "st": "0830",
+   "et": "",
+   "city": "CTS",
+   "ltl": "ST48",
+   "diamond": false,
+   "shaded": false
+  },
+  {
+   "no": 11,
+   "flt": "LJ447",
+   "st": "0830",
+   "et": "",
+   "city": "FUK",
+   "ltl": "ST37",
+   "diamond": false,
+   "shaded": false
+  },
+  {
+   "no": 12,
+   "flt": "LJ391",
+   "st": "0920",
+   "et": "",
+   "city": "OKA",
+   "ltl": "ST49",
+   "diamond": false,
+   "shaded": false
+  },
+  {
+   "no": 13,
+   "flt": "DL158",
+   "st": "0935",
+   "et": "",
+   "city": "DTW",
+   "ltl": "ST70",
+   "diamond": true,
+   "shaded": false
+  },
+  {
+   "no": 14,
+   "flt": "LJ171",
+   "st": "0935",
+   "et": "",
+   "city": "TPE",
+   "ltl": "ST47",
+   "diamond": false,
+   "shaded": false
+  },
+  {
+   "no": 15,
+   "flt": "LJ5215",
+   "st": "0945",
+   "et": "",
+   "city": "NRT",
+   "ltl": "ST46",
+   "diamond": false,
+   "shaded": false
+  },
+  {
+   "no": 16,
+   "flt": "LJ395",
+   "st": "1010",
+   "et": "",
+   "city": "OKA",
+   "ltl": "ST44",
+   "diamond": false,
+   "shaded": false
+  },
+  {
+   "no": 17,
+   "flt": "LJ467",
+   "st": "1020",
+   "et": "",
+   "city": "FUK",
+   "ltl": "ST45",
+   "diamond": false,
+   "shaded": false
+  },
+  {
+   "no": 18,
+   "flt": "GA879",
+   "st": "1035",
+   "et": "",
+   "city": "CGK",
+   "ltl": "ST71",
+   "diamond": false,
+   "shaded": false
+  },
+  {
+   "no": 19,
+   "flt": "AM091",
+   "st": "1140",
+   "et": "1340",
+   "city": "MEX",
+   "ltl": "ST72",
+   "diamond": false,
+   "shaded": false
+  },
+  {
+   "no": 20,
+   "flt": "CI165",
+   "st": "1200",
+   "et": "",
+   "city": "KHH",
+   "ltl": "ST69",
+   "diamond": false,
+   "shaded": false
+  },
+  {
+   "no": 21,
+   "flt": "LJ329",
+   "st": "1200",
+   "et": "",
+   "city": "KIX",
+   "ltl": "ST49",
+   "diamond": false,
+   "shaded": false
+  },
+  {
+   "no": 22,
+   "flt": "LJ455",
+   "st": "1200",
+   "et": "",
+   "city": "FUK",
+   "ltl": "ST47",
+   "diamond": false,
+   "shaded": false
+  },
+  {
+   "no": 23,
+   "flt": "CI161",
+   "st": "1230",
+   "et": "",
+   "city": "TPE",
+   "ltl": "ST70",
+   "diamond": false,
+   "shaded": false
+  },
+  {
+   "no": 24,
+   "flt": "LJ281",
+   "st": "1250",
+   "et": "",
+   "city": "UKB",
+   "ltl": "ST48",
+   "diamond": false,
+   "shaded": false
+  },
+  {
+   "no": 25,
+   "flt": "MF872",
+   "st": "1320",
+   "et": "",
+   "city": "XMN",
+   "ltl": "ST71",
+   "diamond": false,
+   "shaded": false
+  },
+  {
+   "no": 26,
+   "flt": "LJ299",
+   "st": "1410",
+   "et": "",
+   "city": "TAK",
+   "ltl": "ST45",
+   "diamond": false,
+   "shaded": false
+  },
+  {
+   "no": 27,
+   "flt": "LJ207",
+   "st": "1420",
+   "et": "",
+   "city": "CTS",
+   "ltl": "ST46",
+   "diamond": false,
+   "shaded": false
+  },
+  {
+   "no": 29,
+   "flt": "LJ355",
+   "st": "1450",
+   "et": "",
+   "city": "KIX",
+   "ltl": "ST47",
+   "diamond": false,
+   "shaded": false
+  },
+  {
+   "no": 30,
+   "flt": "LJ367",
+   "st": "1505",
+   "et": "",
+   "city": "KIX",
+   "ltl": "ST49",
+   "diamond": false,
+   "shaded": false
+  },
+  {
+   "no": 31,
+   "flt": "LJ263",
+   "st": "1515",
+   "et": "",
+   "city": "NRT",
+   "ltl": "ST48",
+   "diamond": false,
+   "shaded": false
+  },
+  {
+   "no": 32,
+   "flt": "LJ843",
+   "st": "1525",
+   "et": "",
+   "city": "YNT",
+   "ltl": "ST39",
+   "diamond": false,
+   "shaded": false
+  },
+  {
+   "no": 33,
+   "flt": "LJ187",
+   "st": "1535",
+   "et": "",
+   "city": "RMQ",
+   "ltl": "ST44",
+   "diamond": false,
+   "shaded": false
+  },
+  {
+   "no": 34,
+   "flt": "LJ293",
+   "st": "1545",
+   "et": "",
+   "city": "NGO",
+   "ltl": "ST38",
+   "diamond": false,
+   "shaded": false
+  },
+  {
+   "no": 35,
+   "flt": "LJ385",
+   "st": "1605",
+   "et": "",
+   "city": "KKJ",
+   "ltl": "ST37",
+   "diamond": false,
+   "shaded": false
+  },
+  {
+   "no": 36,
+   "flt": "LJ027",
+   "st": "1645",
+   "et": "",
+   "city": "CNX",
+   "ltl": "ST45",
+   "diamond": false,
+   "shaded": false
+  },
+  {
+   "no": 37,
+   "flt": "LJ135",
+   "st": "1705",
+   "et": "",
+   "city": "PQC",
+   "ltl": "ST46",
+   "diamond": false,
+   "shaded": false
+  },
+  {
+   "no": 38,
+   "flt": "LJ271",
+   "st": "1705",
+   "et": "",
+   "city": "NRT",
+   "ltl": "ST49",
+   "diamond": false,
+   "shaded": false
+  },
+  {
+   "no": 39,
+   "flt": "LJ291",
+   "st": "1710",
+   "et": "",
+   "city": "NGO",
+   "ltl": "ST48",
+   "diamond": false,
+   "shaded": false
+  },
+  {
+   "no": 40,
+   "flt": "LJ461",
+   "st": "1725",
+   "et": "",
+   "city": "FUK",
+   "ltl": "ST47",
+   "diamond": false,
+   "shaded": false
+  },
+  {
+   "no": 41,
+   "flt": "LJ081",
+   "st": "1730",
+   "et": "",
+   "city": "DAD",
+   "ltl": "ST39",
+   "diamond": false,
+   "shaded": false
+  },
+  {
+   "no": 42,
+   "flt": "DL188",
+   "st": "1740",
+   "et": "",
+   "city": "ATL",
+   "ltl": "ST72",
+   "diamond": true,
+   "shaded": false
+  },
+  {
+   "no": 43,
+   "flt": "LJ437",
+   "st": "1755",
+   "et": "",
+   "city": "FUK",
+   "ltl": "ST44",
+   "diamond": false,
+   "shaded": false
+  },
+  {
+   "no": 44,
+   "flt": "DL196",
+   "st": "1845",
+   "et": "",
+   "city": "SEA",
+   "ltl": "ST70",
+   "diamond": true,
+   "shaded": false
+  },
+  {
+   "no": 45,
+   "flt": "DL026",
+   "st": "1925",
+   "et": "",
+   "city": "ATL",
+   "ltl": "ST71",
+   "diamond": true,
+   "shaded": false
+  },
+  {
+   "no": 46,
+   "flt": "LJ127",
+   "st": "1955",
+   "et": "",
+   "city": "CXR",
+   "ltl": "ST47",
+   "diamond": false,
+   "shaded": false
+  },
+  {
+   "no": 47,
+   "flt": "LJ901",
+   "st": "1955",
+   "et": "",
+   "city": "GUM",
+   "ltl": "ST48",
+   "diamond": false,
+   "shaded": false
+  },
+  {
+   "no": 48,
+   "flt": "CI163",
+   "st": "2015",
+   "et": "",
+   "city": "TPE",
+   "ltl": "ST73",
+   "diamond": false,
+   "shaded": false
+  },
+  {
+   "no": 49,
+   "flt": "DL170",
+   "st": "2035",
+   "et": "",
+   "city": "MSP",
+   "ltl": "ST72",
+   "diamond": true,
+   "shaded": false
+  },
+  {
+   "no": 50,
+   "flt": "MF878",
+   "st": "2035",
+   "et": "",
+   "city": "FOC",
+   "ltl": "ST69",
+   "diamond": false,
+   "shaded": false
+  },
+  {
+   "no": 51,
+   "flt": "LJ383",
+   "st": "2040",
+   "et": "",
+   "city": "KIX",
+   "ltl": "ST49",
+   "diamond": false,
+   "shaded": false
+  },
+  {
+   "no": 52,
+   "flt": "LJ045",
+   "st": "2135",
+   "et": "",
+   "city": "CRK",
+   "ltl": "ST48",
+   "diamond": false,
+   "shaded": false
+  },
+  {
+   "no": 53,
+   "flt": "LJ907",
+   "st": "2150",
+   "et": "",
+   "city": "GUM",
+   "ltl": "ST46",
+   "diamond": false,
+   "shaded": false
+  },
+  {
+   "no": 54,
+   "flt": "KL856",
+   "st": "2305",
+   "et": "",
+   "city": "AMS",
+   "ltl": "ST71",
+   "diamond": false,
+   "shaded": false
+  },
+  {
+   "no": 55,
+   "flt": "LJ903",
+   "st": "2315",
+   "et": "",
+   "city": "GUM",
+   "ltl": "ST47",
+   "diamond": false,
+   "shaded": false
+  },
+  {
+   "no": 56,
+   "flt": "SK988",
+   "st": "2345",
+   "et": "",
+   "city": "CPH",
+   "ltl": "ST72",
+   "diamond": false,
+   "shaded": false
+  },
+  {
+   "no": 55,
+   "flt": "LJ187",
+   "st": "1535",
+   "et": "",
+   "city": "RMQ",
+   "ltl": "ST44",
+   "diamond": false,
+   "shaded": false
+  }
+ ]
+}
