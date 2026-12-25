@@ -656,7 +656,6 @@
           <div class="text-[11px] text-slate-400">관리자가 올린 최신 스케줄을 모든 직원 폰이 자동으로 받아옵니다. (입고·발송 체크는 각자 폰에만 저장)</div>
         </div>
         <div id="sharedStatus" class="text-[11px] font-bold text-slate-300 tabular-nums">공유 스케줄 확인 전</div>
-        <button id="pullScheduleBtn" type="button" class="w-full h-10 rounded-xl border border-sky-400/50 bg-sky-500/15 text-sky-200 text-xs font-extrabold active:scale-95 transition">최신 공유 스케줄 받기</button>
         <details class="rounded-xl border p-2.5" style="border-color: var(--border);">
           <summary class="text-xs font-extrabold text-slate-300 cursor-pointer">관리자 · 스케줄 올리기</summary>
           <div class="space-y-2 mt-2.5">
@@ -3151,7 +3150,6 @@
       }
     }
 
-    document.getElementById('pullScheduleBtn').addEventListener('click', () => pullSharedSchedule(true));
     document.getElementById('publishScheduleBtn').addEventListener('click', publishSharedSchedule);
     if (localStorage.getItem(GH_TOKEN_KEY)) document.getElementById('ghTokenInput').placeholder = '토큰 저장됨 (바꾸려면 새로 입력)';
     setSharedStatus(sharedStatusText());
