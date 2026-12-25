@@ -648,6 +648,25 @@
         </button>
       </div>
 
+
+      <!-- Shared Schedule -->
+      <div class="rounded-2xl border p-3.5 space-y-2.5" style="background: var(--surface-elevated); border-color: var(--border);">
+        <div>
+          <div class="text-sm font-extrabold">스케줄 공유</div>
+          <div class="text-[11px] text-slate-400">관리자가 올린 최신 스케줄을 모든 직원 폰이 자동으로 받아옵니다. (입고·발송 체크는 각자 폰에만 저장)</div>
+        </div>
+        <div id="sharedStatus" class="text-[11px] font-bold text-slate-300 tabular-nums">공유 스케줄 확인 전</div>
+        <button id="pullScheduleBtn" type="button" class="w-full h-10 rounded-xl border border-sky-400/50 bg-sky-500/15 text-sky-200 text-xs font-extrabold active:scale-95 transition">최신 공유 스케줄 받기</button>
+        <details class="rounded-xl border p-2.5" style="border-color: var(--border);">
+          <summary class="text-xs font-extrabold text-slate-300 cursor-pointer">관리자 · 스케줄 올리기</summary>
+          <div class="space-y-2 mt-2.5">
+            <p class="text-[11px] text-slate-400 leading-relaxed">이 폰에 등록된 스케줄을 직원들에게 공유합니다. 처음 한 번만 GitHub 토큰을 입력하면 이 폰에 저장됩니다.</p>
+            <input id="ghTokenInput" type="password" autocomplete="off" placeholder="GitHub 토큰 (github_pat_...)" class="w-full h-10 px-3 rounded-xl border text-xs font-mono focus:ring-2 focus:ring-sky-500 focus:outline-none" style="background: var(--surface); border-color: var(--border); color: var(--text);" />
+            <button id="publishScheduleBtn" type="button" class="w-full h-11 rounded-xl bg-emerald-500 text-slate-950 text-xs font-black active:scale-95 transition">이 폰의 스케줄을 직원에게 공유</button>
+          </div>
+        </details>
+      </div>
+
       <!-- Daily Reset -->
       <div class="rounded-2xl border p-3.5 space-y-2.5 border-rose-500/30 bg-rose-500/5">
         <div class="text-sm font-extrabold text-rose-400">새 날 초기화</div>
@@ -922,6 +941,7 @@
         return {
           scheduleDate: parsed.scheduleDate || defaults.scheduleDate,
           opDate: parsed.opDate || parsed.scheduleDate || defaults.scheduleDate,
+          sharedAt: parsed.sharedAt || null,
           flights: normalizedFlights,
           deletedIds: (parsed.deletedIds && typeof parsed.deletedIds === 'object') ? parsed.deletedIds : {},
           restoredAutoIds: Array.isArray(parsed.restoredAutoIds) ? parsed.restoredAutoIds : [],
@@ -3028,6 +3048,116 @@
     lastSyncedMinute = getCurrentMinutes();
     renderFlights();
     startLiveClock();
+
+    // ===== Shared schedule (schedule.json in this repo) =====
+    const SHARE_OWNER = 'corean90', SHARE_REPO = 'OOG-BELT', SHARE_FILE = 'schedule.json', SHARE_BRANCH = 'main';
+    const GH_TOKEN_KEY = 'oog_gh_token';
+
+    function setSharedStatus(msg) {
+      const el = document.getElementById('sharedStatus');
+      if (el) el.textContent = msg;
+    }
+    function sharedStatusText() {
+      if (!state.sharedAt) return '아직 공유 스케줄을 받지 않았습니다';
+      const d = new Date(state.sharedAt);
+      return `공유 스케줄 ${state.scheduleDate} · ${pad2(d.getMonth() + 1)}/${pad2(d.getDate())} ${pad2(d.getHours())}:${pad2(d.getMinutes())} 기준`;
+    }
+
+    function applySharedSchedule(d) {
+      const keep = d.scheduleDate === state.scheduleDate;
+      const old = new Map();
+      if (keep) state.flights.forEach(f => { const k = f.flt + '|' + f.st; if (!old.has(k)) old.set(k, f); });
+      state.flights = d.flights.map((r, i) => {
+        const k = r.flt + '|' + r.st;
+        const o = old.get(k);
+        if (o) {
+          old.delete(k);
+          o.no = r.no; o.city = r.city; o.et = r.et || '';
+          o.diamond = !!r.diamond; o.shaded = !!r.shaded;
+          if (String(r.ltl || '').toUpperCase() !== String(o.ltl || '').toUpperCase()) applyBeltChange(o, r.ltl || '', false);
+          return o;
+        }
+        const ltl = String(r.ltl || '').toUpperCase();
+        return {
+          id: 'sh_' + r.flt + '_' + r.st + '_' + i,
+          no: r.no, flt: r.flt, st: r.st, et: r.et || '', city: r.city, ltl,
+          needsVerify: ltl.includes('?'), diamond: !!r.diamond, shaded: !!r.shaded,
+          status: 'idle', round: 0, stagedAt: null, prevLtl: null, origLtl: ltl,
+          ltlChangedAt: null, ltlHistory: [], history: []
+        };
+      });
+      if (!keep) {
+        state.deletedIds = {};
+        state.restoredAutoIds = [];
+        state.alertedAlarmKeys = [];
+        alertedKeys.clear();
+        stopVoiceAlarm();
+      }
+      state.scheduleDate = d.scheduleDate || state.scheduleDate;
+      state.sharedAt = d.updatedAt;
+      saveState();
+      renderFlights();
+    }
+
+    async function pullSharedSchedule(manual) {
+      try {
+        const r = await fetch('./' + SHARE_FILE + '?t=' + Date.now(), { cache: 'no-store' });
+        if (!r.ok) { if (manual) showToast('공유된 스케줄이 아직 없습니다'); return; }
+        const d = await r.json();
+        if (!d || !d.updatedAt || !Array.isArray(d.flights) || d.flights.length === 0) { if (manual) showToast('공유 스케줄 형식이 올바르지 않습니다'); return; }
+        if (state.sharedAt && d.updatedAt <= state.sharedAt) { if (manual) showToast('이미 최신 스케줄입니다'); setSharedStatus(sharedStatusText()); return; }
+        applySharedSchedule(d);
+        setSharedStatus(sharedStatusText());
+        showToast(`새 스케줄 적용 · ${d.scheduleDate} ${d.flights.length}편`);
+      } catch (e) {
+        if (manual) showToast('스케줄을 받지 못했습니다 (네트워크 확인)');
+      }
+    }
+
+    async function publishSharedSchedule() {
+      const input = document.getElementById('ghTokenInput');
+      let token = (input.value || '').trim() || localStorage.getItem(GH_TOKEN_KEY) || '';
+      if (!token) { showToast('GitHub 토큰을 입력하세요'); return; }
+      const flights = state.flights.filter(f => !isManuallyDeleted(f)).map(f => ({
+        no: f.no, flt: f.flt, st: f.st, et: f.et || '', city: f.city, ltl: f.ltl || '',
+        diamond: !!f.diamond, shaded: !!f.shaded
+      }));
+      if (flights.length === 0) { showToast('공유할 항공편이 없습니다'); return; }
+      const payload = { updatedAt: new Date().toISOString(), scheduleDate: state.scheduleDate, flights };
+      const api = `https://api.github.com/repos/${SHARE_OWNER}/${SHARE_REPO}/contents/${SHARE_FILE}`;
+      const headers = { 'Authorization': 'Bearer ' + token, 'Accept': 'application/vnd.github+json' };
+      const btn = document.getElementById('publishScheduleBtn');
+      btn.disabled = true;
+      try {
+        let sha;
+        const g = await fetch(api + '?ref=' + SHARE_BRANCH + '&t=' + Date.now(), { headers, cache: 'no-store' });
+        if (g.ok) sha = (await g.json()).sha;
+        else if (g.status !== 404) { showToast(g.status === 401 ? '토큰이 올바르지 않습니다' : '공유 실패 (' + g.status + ')'); return; }
+        const content = btoa(unescape(encodeURIComponent(JSON.stringify(payload, null, 1))));
+        const body = { message: 'Update schedule ' + payload.scheduleDate, content, branch: SHARE_BRANCH };
+        if (sha) body.sha = sha;
+        const p = await fetch(api, { method: 'PUT', headers: Object.assign({ 'Content-Type': 'application/json' }, headers), body: JSON.stringify(body) });
+        if (!p.ok) { showToast(p.status === 403 || p.status === 404 ? '토큰 권한을 확인하세요 (Contents 쓰기)' : '공유 실패 (' + p.status + ')'); return; }
+        localStorage.setItem(GH_TOKEN_KEY, token);
+        input.value = '';
+        state.sharedAt = payload.updatedAt;
+        saveState();
+        setSharedStatus(sharedStatusText());
+        showToast(`${flights.length}편 공유 완료 · 직원 폰에는 1~2분 뒤 반영`);
+      } catch (e) {
+        showToast('공유 중 오류: ' + e.message);
+      } finally {
+        btn.disabled = false;
+      }
+    }
+
+    document.getElementById('pullScheduleBtn').addEventListener('click', () => pullSharedSchedule(true));
+    document.getElementById('publishScheduleBtn').addEventListener('click', publishSharedSchedule);
+    if (localStorage.getItem(GH_TOKEN_KEY)) document.getElementById('ghTokenInput').placeholder = '토큰 저장됨 (바꾸려면 새로 입력)';
+    setSharedStatus(sharedStatusText());
+    pullSharedSchedule(false);
+    setInterval(() => pullSharedSchedule(false), 120000);
+    document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible') pullSharedSchedule(false); });
   </script>
   <script>
     if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost' || location.hostname === '127.0.0.1')) {
