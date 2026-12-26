@@ -1,5 +1,5 @@
 {
- "updatedAt": "2026-12-26T00:25:02.167Z",
+ "updatedAt": "2026-12-26T05:16:29.547Z",
  "scheduleDate": "2026-12-26",
  "flights": [
   {
@@ -306,7 +306,7 @@
    "no": 34,
    "flt": "LJ293",
    "st": "1545",
-   "et": "",
+   "et": "1635",
    "city": "NGO",
    "ltl": "ST38",
    "diamond": false,
@@ -316,7 +316,7 @@
    "no": 35,
    "flt": "LJ385",
    "st": "1605",
-   "et": "",
+   "et": "1700",
    "city": "KKJ",
    "ltl": "ST37",
    "diamond": false,
@@ -529,16 +529,6 @@
    "et": "",
    "city": "RMQ",
    "ltl": "ST44",
-   "diamond": false,
-   "shaded": false
-  },
-  {
-   "no": 56,
-   "flt": "MU580",
-   "st": "1215",
-   "et": "",
-   "city": "NKG",
-   "ltl": "CA40",
    "diamond": false,
    "shaded": false
   },
