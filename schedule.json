@@ -1,9 +1,9 @@
 {
- "updatedAt": "2026-12-26T05:16:29.547Z",
- "scheduleDate": "2026-12-26",
+ "updatedAt": "2026-12-26T14:06:42.449Z",
+ "scheduleDate": "2026-12-27",
  "flights": [
   {
-   "no": 2,
+   "no": 1,
    "flt": "LJ421",
    "st": "0655",
    "et": "",
@@ -13,17 +13,17 @@
    "shaded": false
   },
   {
-   "no": 3,
+   "no": 2,
    "flt": "LJ841",
    "st": "0720",
    "et": "",
    "city": "TAO",
-   "ltl": "ST47",
+   "ltl": "ST46",
    "diamond": false,
    "shaded": false
   },
   {
-   "no": 4,
+   "no": 3,
    "flt": "LJ211",
    "st": "0730",
    "et": "",
@@ -33,17 +33,17 @@
    "shaded": false
   },
   {
-   "no": 5,
+   "no": 4,
    "flt": "LJ289",
    "st": "0730",
    "et": "",
    "city": "NGO",
-   "ltl": "ST46",
+   "ltl": "ST47",
    "diamond": false,
    "shaded": false
   },
   {
-   "no": 6,
+   "no": 5,
    "flt": "LJ185",
    "st": "0750",
    "et": "",
@@ -53,7 +53,7 @@
    "shaded": false
   },
   {
-   "no": 7,
+   "no": 6,
    "flt": "LJ235",
    "st": "0805",
    "et": "",
@@ -63,7 +63,7 @@
    "shaded": false
   },
   {
-   "no": 8,
+   "no": 7,
    "flt": "LJ313",
    "st": "0805",
    "et": "",
@@ -73,7 +73,7 @@
    "shaded": false
   },
   {
-   "no": 9,
+   "no": 8,
    "flt": "LJ479",
    "st": "0815",
    "et": "",
@@ -83,7 +83,7 @@
    "shaded": false
   },
   {
-   "no": 10,
+   "no": 9,
    "flt": "LJ203",
    "st": "0830",
    "et": "",
@@ -93,7 +93,7 @@
    "shaded": false
   },
   {
-   "no": 11,
+   "no": 10,
    "flt": "LJ447",
    "st": "0830",
    "et": "",
@@ -103,7 +103,7 @@
    "shaded": false
   },
   {
-   "no": 12,
+   "no": 11,
    "flt": "LJ391",
    "st": "0920",
    "et": "",
@@ -113,7 +113,7 @@
    "shaded": false
   },
   {
-   "no": 13,
+   "no": 12,
    "flt": "DL158",
    "st": "0935",
    "et": "",
@@ -123,27 +123,27 @@
    "shaded": false
   },
   {
-   "no": 14,
+   "no": 13,
    "flt": "LJ171",
    "st": "0935",
    "et": "",
    "city": "TPE",
+   "ltl": "ST46",
+   "diamond": false,
+   "shaded": false
+  },
+  {
+   "no": 14,
+   "flt": "LJ483",
+   "st": "0945",
+   "et": "",
+   "city": "ISG",
    "ltl": "ST47",
    "diamond": false,
    "shaded": false
   },
   {
    "no": 15,
-   "flt": "LJ5215",
-   "st": "0945",
-   "et": "",
-   "city": "NRT",
-   "ltl": "ST46",
-   "diamond": false,
-   "shaded": false
-  },
-  {
-   "no": 16,
    "flt": "LJ395",
    "st": "1010",
    "et": "",
@@ -153,7 +153,7 @@
    "shaded": false
   },
   {
-   "no": 17,
+   "no": 16,
    "flt": "LJ467",
    "st": "1020",
    "et": "",
@@ -163,7 +163,7 @@
    "shaded": false
   },
   {
-   "no": 18,
+   "no": 17,
    "flt": "GA879",
    "st": "1035",
    "et": "",
@@ -173,17 +173,27 @@
    "shaded": false
   },
   {
-   "no": 19,
+   "no": 18,
    "flt": "AM091",
    "st": "1140",
-   "et": "1340",
+   "et": "",
    "city": "MEX",
    "ltl": "ST72",
    "diamond": false,
    "shaded": false
   },
   {
-   "no": 21,
+   "no": 19,
+   "flt": "CI165",
+   "st": "1200",
+   "et": "",
+   "city": "KHH",
+   "ltl": "ST69",
+   "diamond": false,
+   "shaded": false
+  },
+  {
+   "no": 20,
    "flt": "LJ329",
    "st": "1200",
    "et": "",
@@ -193,17 +203,17 @@
    "shaded": false
   },
   {
-   "no": 22,
+   "no": 21,
    "flt": "LJ455",
    "st": "1200",
    "et": "",
    "city": "FUK",
-   "ltl": "ST47",
+   "ltl": "ST48",
    "diamond": false,
    "shaded": false
   },
   {
-   "no": 23,
+   "no": 22,
    "flt": "CI161",
    "st": "1230",
    "et": "",
@@ -213,12 +223,22 @@
    "shaded": false
   },
   {
-   "no": 24,
+   "no": 23,
    "flt": "LJ281",
    "st": "1250",
    "et": "",
    "city": "UKB",
-   "ltl": "ST48",
+   "ltl": "ST47",
+   "diamond": false,
+   "shaded": false
+  },
+  {
+   "no": 24,
+   "flt": "AF267",
+   "st": "1320",
+   "et": "",
+   "city": "CDG",
+   "ltl": "ST71",
    "diamond": false,
    "shaded": false
   },
@@ -228,7 +248,7 @@
    "st": "1320",
    "et": "",
    "city": "XMN",
-   "ltl": "ST71",
+   "ltl": "ST73",
    "diamond": false,
    "shaded": false
   },
@@ -238,7 +258,7 @@
    "st": "1410",
    "et": "",
    "city": "TAK",
-   "ltl": "ST45",
+   "ltl": "ST44",
    "diamond": false,
    "shaded": false
   },
@@ -253,41 +273,51 @@
    "shaded": false
   },
   {
-   "no": 29,
+   "no": 28,
    "flt": "LJ355",
    "st": "1450",
    "et": "",
    "city": "KIX",
-   "ltl": "ST47",
+   "ltl": "ST45",
    "diamond": false,
    "shaded": false
   },
   {
-   "no": 30,
+   "no": 29,
    "flt": "LJ367",
    "st": "1505",
    "et": "",
    "city": "KIX",
-   "ltl": "ST49",
-   "diamond": false,
-   "shaded": false
-  },
-  {
-   "no": 31,
-   "flt": "LJ263",
-   "st": "1515",
-   "et": "",
-   "city": "NRT",
    "ltl": "ST48",
    "diamond": false,
    "shaded": false
   },
   {
-   "no": 32,
+   "no": 30,
+   "flt": "LJ263",
+   "st": "1515",
+   "et": "",
+   "city": "NRT",
+   "ltl": "ST47",
+   "diamond": false,
+   "shaded": false
+  },
+  {
+   "no": 31,
    "flt": "LJ843",
    "st": "1525",
    "et": "",
    "city": "YNT",
+   "ltl": "ST49",
+   "diamond": false,
+   "shaded": false
+  },
+  {
+   "no": 32,
+   "flt": "LJ437",
+   "st": "1530",
+   "et": "",
+   "city": "FUK",
    "ltl": "ST39",
    "diamond": false,
    "shaded": false
@@ -306,7 +336,7 @@
    "no": 34,
    "flt": "LJ293",
    "st": "1545",
-   "et": "1635",
+   "et": "",
    "city": "NGO",
    "ltl": "ST38",
    "diamond": false,
@@ -316,7 +346,7 @@
    "no": 35,
    "flt": "LJ385",
    "st": "1605",
-   "et": "1700",
+   "et": "",
    "city": "KKJ",
    "ltl": "ST37",
    "diamond": false,
@@ -328,7 +358,7 @@
    "st": "1645",
    "et": "",
    "city": "CNX",
-   "ltl": "ST45",
+   "ltl": "ST46",
    "diamond": false,
    "shaded": false
   },
@@ -338,7 +368,7 @@
    "st": "1705",
    "et": "",
    "city": "PQC",
-   "ltl": "ST46",
+   "ltl": "ST49",
    "diamond": false,
    "shaded": false
   },
@@ -348,7 +378,7 @@
    "st": "1705",
    "et": "",
    "city": "NRT",
-   "ltl": "ST49",
+   "ltl": "ST45",
    "diamond": false,
    "shaded": false
   },
@@ -378,18 +408,28 @@
    "st": "1730",
    "et": "",
    "city": "DAD",
-   "ltl": "ST39",
+   "ltl": "ST44",
    "diamond": false,
    "shaded": false
   },
   {
-   "no": 43,
-   "flt": "LJ437",
-   "st": "1755",
+   "no": 42,
+   "flt": "DL188",
+   "st": "1740",
    "et": "",
-   "city": "FUK",
-   "ltl": "ST44",
-   "diamond": false,
+   "city": "ATL",
+   "ltl": "ST72",
+   "diamond": true,
+   "shaded": false
+  },
+  {
+   "no": 43,
+   "flt": "DL172",
+   "st": "1840",
+   "et": "",
+   "city": "SLC",
+   "ltl": "ST70",
+   "diamond": true,
    "shaded": false
   },
   {
@@ -398,7 +438,7 @@
    "st": "1845",
    "et": "",
    "city": "SEA",
-   "ltl": "ST70",
+   "ltl": "ST69",
    "diamond": true,
    "shaded": false
   },
@@ -418,7 +458,7 @@
    "st": "1955",
    "et": "",
    "city": "CXR",
-   "ltl": "ST47",
+   "ltl": "ST49",
    "diamond": false,
    "shaded": false
   },
@@ -428,7 +468,7 @@
    "st": "1955",
    "et": "",
    "city": "GUM",
-   "ltl": "ST48",
+   "ltl": "ST46",
    "diamond": false,
    "shaded": false
   },
@@ -458,7 +498,7 @@
    "st": "2035",
    "et": "",
    "city": "FOC",
-   "ltl": "ST69",
+   "ltl": "ST70",
    "diamond": false,
    "shaded": false
   },
@@ -468,32 +508,42 @@
    "st": "2040",
    "et": "",
    "city": "KIX",
-   "ltl": "ST49",
-   "diamond": false,
-   "shaded": false
-  },
-  {
-   "no": 52,
-   "flt": "LJ045",
-   "st": "2135",
-   "et": "",
-   "city": "CRK",
    "ltl": "ST48",
    "diamond": false,
    "shaded": false
   },
   {
-   "no": 53,
-   "flt": "LJ907",
-   "st": "2150",
+   "no": 52,
+   "flt": "LJ131",
+   "st": "2130",
    "et": "",
-   "city": "GUM",
+   "city": "SGN",
    "ltl": "ST46",
    "diamond": false,
    "shaded": false
   },
   {
+   "no": 53,
+   "flt": "LJ045",
+   "st": "2135",
+   "et": "",
+   "city": "CRK",
+   "ltl": "ST47",
+   "diamond": false,
+   "shaded": false
+  },
+  {
    "no": 54,
+   "flt": "LJ907",
+   "st": "2150",
+   "et": "",
+   "city": "GUM",
+   "ltl": "ST49",
+   "diamond": false,
+   "shaded": false
+  },
+  {
+   "no": 55,
    "flt": "KL856",
    "st": "2305",
    "et": "",
@@ -503,62 +553,12 @@
    "shaded": false
   },
   {
-   "no": 55,
+   "no": 56,
    "flt": "LJ903",
    "st": "2315",
    "et": "",
    "city": "GUM",
-   "ltl": "ST47",
-   "diamond": false,
-   "shaded": false
-  },
-  {
-   "no": 56,
-   "flt": "SK988",
-   "st": "2345",
-   "et": "",
-   "city": "CPH",
-   "ltl": "ST72",
-   "diamond": false,
-   "shaded": false
-  },
-  {
-   "no": 55,
-   "flt": "LJ187",
-   "st": "1535",
-   "et": "",
-   "city": "RMQ",
-   "ltl": "ST44",
-   "diamond": false,
-   "shaded": false
-  },
-  {
-   "no": 57,
-   "flt": "PR403",
-   "st": "2030",
-   "et": "",
-   "city": "MNL",
-   "ltl": "MT21",
-   "diamond": false,
-   "shaded": false
-  },
-  {
-   "no": 58,
-   "flt": "PR467",
-   "st": "1330",
-   "et": "",
-   "city": "MNL",
-   "ltl": "MT71",
-   "diamond": false,
-   "shaded": false
-  },
-  {
-   "no": 59,
-   "flt": "KE677",
-   "st": "1645",
-   "et": "",
-   "city": "HKT",
-   "ltl": "ST05",
+   "ltl": "ST48",
    "diamond": false,
    "shaded": false
   }
