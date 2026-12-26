@@ -1264,6 +1264,10 @@
 
     function runVoiceAlarmStep(labelFlt, labelBelt, forceSound) {
       if (!alarmActive) return;
+      if (!alarmIsTest) {
+        const cf = state.flights.find(x => x.id === alarmFlightId);
+        if (!cf || cf.status !== 'staged' || isManuallyDeleted(cf)) { stopVoiceAlarm(); return; }
+      }
       alarmRepeatCount++;
       const banner = document.getElementById('voiceAlarmBanner');
       const titleEl = document.getElementById('voiceAlarmTitle');
@@ -1271,8 +1275,8 @@
       const dispBtn = document.getElementById('voiceAlarmDispatchBtn');
 
       if (banner) banner.classList.remove('hidden');
-      if (titleEl) titleEl.textContent = `${labelFlt} · ${labelBelt || '벨트확인'} 발송 알림 (${alarmRepeatCount}/${ALARM_MAX_REPEATS})`;
-      if (subEl) subEl.textContent = alarmIsTest ? '테스트: "발송 발송" 음성·차임 5회 반복 중' : `"발송 발송" 반복 알림 중 · 출발 ${getAlarmThreshold()}분 이내`;
+      if (titleEl) titleEl.textContent = `${labelFlt} · ${labelBelt || '벨트확인'} 발송 알림 (${alarmIsTest ? alarmRepeatCount + '/' + ALARM_MAX_REPEATS : alarmRepeatCount + '회'})`;
+      if (subEl) subEl.textContent = alarmIsTest ? '테스트: "발송 발송" 음성·차임 5회 반복 중' : `"발송 발송" 발송하거나 중지할 때까지 계속 울립니다 · 출발 ${getAlarmThreshold()}분 이내`;
       if (dispBtn) dispBtn.classList.toggle('hidden', alarmIsTest);
 
       if (forceSound || state.settings.soundEnabled) {
@@ -1284,7 +1288,7 @@
       const scheduleNext = (delayMs) => {
         if (advanced || !alarmActive) return;
         advanced = true;
-        if (alarmRepeatCount >= ALARM_MAX_REPEATS) {
+        if (alarmIsTest && alarmRepeatCount >= ALARM_MAX_REPEATS) {
           alarmTimerId = setTimeout(() => stopVoiceAlarm(), 1400);
           return;
         }
