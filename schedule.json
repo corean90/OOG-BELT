@@ -1,5 +1,5 @@
 {
- "updatedAt": "2026-12-25T23:04:48.112Z",
+ "updatedAt": "2026-12-26T00:25:02.167Z",
  "scheduleDate": "2026-12-26",
  "flights": [
   {
@@ -179,16 +179,6 @@
    "et": "1340",
    "city": "MEX",
    "ltl": "ST72",
-   "diamond": false,
-   "shaded": false
-  },
-  {
-   "no": 20,
-   "flt": "CI165",
-   "st": "1200",
-   "et": "",
-   "city": "KHH",
-   "ltl": "ST69",
    "diamond": false,
    "shaded": false
   },
@@ -393,16 +383,6 @@
    "shaded": false
   },
   {
-   "no": 42,
-   "flt": "DL188",
-   "st": "1740",
-   "et": "",
-   "city": "ATL",
-   "ltl": "ST72",
-   "diamond": true,
-   "shaded": false
-  },
-  {
    "no": 43,
    "flt": "LJ437",
    "st": "1755",
@@ -549,6 +529,46 @@
    "et": "",
    "city": "RMQ",
    "ltl": "ST44",
+   "diamond": false,
+   "shaded": false
+  },
+  {
+   "no": 56,
+   "flt": "MU580",
+   "st": "1215",
+   "et": "",
+   "city": "NKG",
+   "ltl": "CA40",
+   "diamond": false,
+   "shaded": false
+  },
+  {
+   "no": 57,
+   "flt": "PR403",
+   "st": "2030",
+   "et": "",
+   "city": "MNL",
+   "ltl": "MT21",
+   "diamond": false,
+   "shaded": false
+  },
+  {
+   "no": 58,
+   "flt": "PR467",
+   "st": "1330",
+   "et": "",
+   "city": "MNL",
+   "ltl": "MT71",
+   "diamond": false,
+   "shaded": false
+  },
+  {
+   "no": 59,
+   "flt": "KE677",
+   "st": "1645",
+   "et": "",
+   "city": "HKT",
+   "ltl": "ST05",
    "diamond": false,
    "shaded": false
   }
