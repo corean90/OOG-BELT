@@ -1,5 +1,5 @@
 {
- "updatedAt": "2026-12-27T03:57:43.824Z",
+ "updatedAt": "2026-12-27T07:48:34.397Z",
  "scheduleDate": "2026-12-27",
  "flights": [
   {
@@ -243,26 +243,6 @@
    "shaded": false
   },
   {
-   "no": 26,
-   "flt": "LJ299",
-   "st": "1410",
-   "et": "",
-   "city": "TAK",
-   "ltl": "ST44",
-   "diamond": false,
-   "shaded": false
-  },
-  {
-   "no": 27,
-   "flt": "LJ207",
-   "st": "1420",
-   "et": "",
-   "city": "CTS",
-   "ltl": "ST46",
-   "diamond": false,
-   "shaded": false
-  },
-  {
    "no": 28,
    "flt": "LJ355",
    "st": "1450",
@@ -303,16 +283,6 @@
    "shaded": false
   },
   {
-   "no": 32,
-   "flt": "LJ437",
-   "st": "1530",
-   "et": "1610",
-   "city": "FUK",
-   "ltl": "ST39",
-   "diamond": false,
-   "shaded": false
-  },
-  {
    "no": 33,
    "flt": "LJ187",
    "st": "1535",
@@ -333,62 +303,12 @@
    "shaded": false
   },
   {
-   "no": 35,
-   "flt": "LJ385",
-   "st": "1605",
-   "et": "1640",
-   "city": "KKJ",
-   "ltl": "ST37",
-   "diamond": false,
-   "shaded": false
-  },
-  {
-   "no": 36,
-   "flt": "LJ027",
-   "st": "1645",
-   "et": "",
-   "city": "CNX",
-   "ltl": "ST46",
-   "diamond": false,
-   "shaded": false
-  },
-  {
    "no": 37,
    "flt": "LJ135",
    "st": "1705",
    "et": "1805",
    "city": "PQC",
    "ltl": "ST49",
-   "diamond": false,
-   "shaded": false
-  },
-  {
-   "no": 38,
-   "flt": "LJ271",
-   "st": "1705",
-   "et": "1720",
-   "city": "NRT",
-   "ltl": "ST45",
-   "diamond": false,
-   "shaded": false
-  },
-  {
-   "no": 39,
-   "flt": "LJ291",
-   "st": "1710",
-   "et": "",
-   "city": "NGO",
-   "ltl": "ST48",
-   "diamond": false,
-   "shaded": false
-  },
-  {
-   "no": 40,
-   "flt": "LJ461",
-   "st": "1725",
-   "et": "",
-   "city": "FUK",
-   "ltl": "ST47",
    "diamond": false,
    "shaded": false
   },
@@ -400,16 +320,6 @@
    "city": "DAD",
    "ltl": "ST44",
    "diamond": false,
-   "shaded": false
-  },
-  {
-   "no": 42,
-   "flt": "DL188",
-   "st": "1740",
-   "et": "",
-   "city": "ATL",
-   "ltl": "ST72",
-   "diamond": true,
    "shaded": false
   },
   {
